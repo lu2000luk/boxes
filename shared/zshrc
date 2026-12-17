@@ -1,0 +1,5 @@
+# Shared by every boxes image
+# print (not cat) so \033 colour escapes in motd.txt are rendered
+[[ -o interactive && -r /etc/motd ]] && print -- "$(</etc/motd)"
+PROMPT='%F{blue}%m %F{green}%~ %f'
+HISTFILE=~/.zsh_history HISTSIZE=10000 SAVEHIST=10000
