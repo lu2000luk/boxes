@@ -7,6 +7,8 @@ RUN curl -fsSL https://sh.rustup.rs | sh -s -- -y --default-toolchain stable --p
 # Latest Go from go.dev (Debian's golang-go lags behind)
 RUN v=$(curl -fsSL 'https://go.dev/VERSION?m=text' | head -1) \
     && curl -fsSL "https://go.dev/dl/$v.linux-$(dpkg --print-architecture).tar.gz" | tar -C /usr/local -xz
+RUN curl -fsSL https://fx.sh/setup.sh | bash
+ENV PATH="/root/.local/bin:$PATH"
 COPY build-debian/motd.txt /tmp/motd.txt
 # this image's motd goes before the base image's
 RUN { cat /tmp/motd.txt; [ -z "$(tail -c1 /tmp/motd.txt)" ] || echo; cat /etc/motd; } > /tmp/m && mv /tmp/m /etc/motd && rm /tmp/motd.txt

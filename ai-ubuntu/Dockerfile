@@ -3,9 +3,10 @@ FROM cr.hf.co/lu2000luk/boxes:base-ubuntu
 ENV PATH=/root/.local/bin:$PATH
 RUN curl -fsSL https://deb.nodesource.com/setup_lts.x | bash - \
     && apt-get install -y --no-install-recommends nodejs python3 python3-pip python3-venv
-RUN npm i -g @openai/codex opencode-ai \
-    && npm i -g --ignore-scripts @earendil-works/pi-coding-agent \
-    && npm cache clean --force
+# npm through node: Ubuntu's env, which npm starts with, does not run while the other processor is emulated
+RUN node /usr/bin/npm i -g @openai/codex opencode-ai \
+    && node /usr/bin/npm i -g --ignore-scripts @earendil-works/pi-coding-agent \
+    && node /usr/bin/npm cache clean --force
 # Native installers all drop their binary into ~/.local/bin
 RUN curl -fsSL https://claude.ai/install.sh | bash \
     && curl -fsSL https://antigravity.google/cli/install.sh | bash \
